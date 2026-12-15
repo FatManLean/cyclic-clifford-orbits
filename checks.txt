@@ -1,0 +1,34 @@
+Pair-count identities through 4096. Product of local maxima squared 2904/125 <25 PASS
+4 through 1448 base test exceptions [6] separate compressed dimension inequality PASS
+One-group normalized expectation bound 1175089/1280000 PASS
+Wick (1, 2, 3) s 1 ordered tuples 9 PASS
+Wick (1, 2, 3) s 2 ordered tuples 18 PASS
+Wick (1, 2, 3) s 3 ordered tuples 27 PASS
+Wick (2, 4, 6) s 1 ordered tuples 9 PASS
+Wick (2, 4, 6) s 2 ordered tuples 27 PASS
+Wick (2, 4, 6) s 3 ordered tuples 54 PASS
+Wick (2, 4, 6) s 4 ordered tuples 162 PASS
+Wick (2, 4, 6) s 5 ordered tuples 243 PASS
+Wick (2, 4, 6) s 6 ordered tuples 729 PASS
+Low-stage correction, matrix tail, Gram constants PASS
+Pure lift, S < 33/1000000, W < 73/10000, E < 63/1000 PASS
+Total exclusion probability < 759/1000 PASS
+d 2, pairs 256, orbits 6, all order pairs PASS
+d 3, pairs 6561, orbits 8, all order pairs PASS
+d 4, pairs 65536, orbits 22, all order pairs PASS
+d 5, pairs 390625, orbits 12, all order pairs PASS
+d 6, pairs 1679616, orbits 48, all order pairs PASS
+d 7, pairs 5764801, orbits 16, all order pairs PASS
+d 8, pairs 16777216, orbits 66, all order pairs PASS
+mean order 2 exhaustive generated 52 tested 46 PASS
+mean order 3 exhaustive generated 301 tested 262 PASS
+mean order 4 exhaustive generated 2052 tested 1914 PASS
+mean order 5 exhaustive generated 13533 tested 12978 PASS
+mean order 6 sampled generated 15000 tested 14996 PASS
+variance order 1 exhaustive generated 149 tested 134 PASS
+variance order 2 exhaustive generated 23349 tested 22829 PASS
+variance order 3 sampled generated 5000 tested 4359 PASS
+variance order 4 sampled generated 2500 tested 2330 PASS
+variance order 5 sampled generated 1400 tested 1278 PASS
+variance order 6 sampled generated 650 tested 650 PASS
+Generated 63986 disconnected 84 forced zero 1757 zero_cut 369 tested 61776 failures 0
