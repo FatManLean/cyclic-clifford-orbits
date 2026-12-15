@@ -1,0 +1,455 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7.95in,paperheight=10.8in,left=.78in,right=.78in,top=.86in,bottom=.86in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142B40}
+\definecolor{sea}{HTML}{02665F}
+\definecolor{pale}{HTML}{E8F4F2}
+\definecolor{rust}{HTML}{963A14}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={A uniform particle threshold for Clifford orbit 3-designs},pdfauthor={FatManLean (project direction)}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{sea} QUANTUM INFORMATION \quad / \quad DESIGNS}
+\rhead{\sffamily\small\color{ink}Uniform threshold \quad / \quad Research draft 1}
+\lfoot{\sffamily\small FatManLean \quad / \quad Uniform threshold}
+\rfoot{\sffamily\small\color{sea} \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[0]{#2}{section.\thepage}{\color{sea}\sffamily\small\bfseries #1\par}\vspace{3pt}{\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ot}{\otimes}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cy}{\mathrm{cyc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Ker}{\mathcal K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vR}{V_{\mathbb R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\sph}{\mathrm{sph}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\dH}{\mathcal D}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Proposed theorem and scope}{start}
+{\sffamily\fontsize{22}{25}\selectfont\bfseries A uniform particle threshold for\\Clifford orbit 3-designs\par}
+\vspace{5pt}
+{\large\color{sea} Cyclic local dimensions with unrestricted prime factorization\par}
+\vspace{5pt}
+{\small Research draft for independent review. Project directed by \textbf{FatManLean}. ChatGPT developed the proposed proof, manuscript and checks. No peer review, formal verification or priority claim.}
+
+\sub{Question}
+Can a single quantum state, randomized by Clifford operators, reproduce all three-copy statistics of a Haar-random pure state? For a fixed local dimension one can try to increase the number of particles until such a state exists. We seek a particle count that works simultaneously in every local dimension.
+
+\boxnote{\textbf{Proposed theorem.} For integers $d\ge2$ and $n\ge28$, let $D=d^n$ and use the full Clifford group $G$ for the cyclic Weyl labels $(\Z/d\Z)^{2n}$. There exists a unit vector $\psi\in\C^D$ such that
+\[
+ \E_{U\in G}\left(U|\psi\rangle\langle\psi|U^\dagger\right)^{\ot 3}
+       =\frac{\Pi_{\rm sym}}{\binom{D+2}{3}} .
+\]
+Here $\Pi_{\rm sym}$ projects onto the symmetric cube. The state may depend on $d,n$. The orbit has uniform weights, and the assertion concerns states only.}
+
+\sub{Method}
+The main obstacle is the presence of many Weyl operators of small additive order. A single worst-case estimate on all the equations loses uniformity. We first prescribe the expectations of the small-order operators, processing each order in turn. At each step we keep quantitative control of the equations that will involve larger orders. We then find a pure state satisfying these prescriptions together with the remaining polynomial equations. The two sets of equations require different radii in the final fixed-point argument.
+
+\sub{Scope and reading guide}
+The threshold is deliberately large. This argument gives no efficient circuit and leaves open a common orbit bound valid also for every smaller particle count. For example, it does not decide the full one-particle problem.
+
+Sections 1--3 count the invariant equations. Sections 4--5 set up a correction of Gaussian vectors. Sections 6--9 prescribe matrix coordinates and Sections 10--15 pass to a pure state. Section 16 handles the finite initial range. The final page lists checks and review questions.
+
+\pg{01 \quad REPRESENTATIONS}{The spaces indexed by additive order}
+Let $A=(\Z/d\Z)^n$. On $\C^D$ write
+\[
+ W_{u,v}|x\rangle=\exp(2\pi i\,v\cdot x/d)|x+u\rangle,\qquad x,u,v\in A .
+\]
+Use $G$ for the group of all unitaries normalizing these operators up to phases. We include scalar phases. Its projective quotient is finite. Indeed the induced label action is finite, and an element fixing labels acts by a character of $A^2$, realized by conjugation by a Weyl since the commutator pairing is perfect. The remaining operator commutes with a matrix basis and so is scalar. Thus Haar averaging gives a uniform average on each orbit of rays.
+
+\sub{The symplectic action}
+The label action preserves the alternating form given by the commutator. Conversely, every symplectic label map lifts. Send the generating shifts and clocks to their transformed Weyls, multiplying by phases so that each has $d$th power identity, including for even $d$. These generators obey the original commutation and order relations. Those relations present the full matrix algebra, since words reduce to the $D^2$ linearly independent Weyls. The images span that algebra as well. Hence the map defines a $*$-automorphism, implemented by a unitary.
+
+Let $\HH$ be the real space of Hermitian matrices with inner product $\tr(AB)$, and let $\HH_0$ be its traceless part. Its complexification uses the orthonormal basis $W_v/\sqrt D$ with $v\ne0$ now denoting a full label. For every divisor $s>1$ of $d$, let $U_s$ be the real subspace whose complexification is spanned by the labels of additive order exactly $s$. This span is closed under adjoint. We have
+\[
+ \HH_0=\bigoplus_{s\mid d,\ s>1}U_s,\qquad
+ N_s=\dim U_s=s^{2n}\prod_{p\mid s}(1-p^{-2n}),\qquad
+ \tfrac12s^{2n}\le N_s\le s^{2n}.
+\]
+Count primitive labels modulo $s$ by the Chinese remainder theorem. For the lower bound use $\prod_{j=2}^\infty(1-j^{-2})=1/2$.
+
+\sub{Irreducibility}
+Displacements act diagonally with distinct characters. Symplectic maps are transitive on labels of a fixed order. Locally, divide out the common prime power, lift a primitive vector, choose a partner with pairing one and extend to a symplectic basis. Combine the primary parts. Thus each $U_s$ is irreducible even after complexification, with no fixed vectors. Different $s$ give inequivalent representations. In particular every commuting endomorphism on $U_s$ is scalar.
+
+\pg{02 \quad COUNTING}{How many equations can involve three orders?}
+For a positive integer $b$ define
+\[
+ B(b)=\prod_{p^a\parallel b}\left(1+\sum_{l=1}^a
+       ((l+1)p^l+lp^{l-1})\right).
+\]
+The number of symplectic orbits of ordered label pairs modulo $b$ is $B(b)$. Here and below $n\ge2$. We give the count because the local dependence matters.
+
+\sub{A primary factor}
+Over $R=\Z/p^a\Z$, regard the two labels as the columns of a $2n$-by-two matrix. A change of column coordinates puts its row span into Smith form $p^{a-l}R\times p^{a-h}R$ for $0\le h\le l\le a$. There are $M_{l-h}$ spans of this type where $M_0=1$ and $M_j=p^j+p^{j-1}$ for $j>0$. After dividing by $p^{a-l}$ these are precisely the inverse images of primitive lines modulo $p^{l-h}$ when $l>h$. Count primitive vectors modulo units.
+
+There are exactly $p^h$ orbits per span. For $h=0$ use transitivity on primitive vectors, with the zero pair separate. Otherwise divide the columns by their indicated powers and lift to $u,v\in R^{2n}$. Row generation gives independence modulo $p$. Their pairing modulo $p^h$ is well-defined. Fix a lift $z$ of the pairing by adjusting $v$ by a multiple of $p^h$. For a unit $z$ the normal form is $e_1,z f_1$. Otherwise solve $\langle u,w\rangle=1,\langle v,w\rangle=0$ using a unit minor. Then $v-zw$ is primitive in the complement of $u,w$, giving the form $e_1,z f_1+e_2$. The basis extensions use hyperbolic pairs over the local ring, where direct summands are free. Every pairing occurs since $n\ge2$, and changing the lifts preserves the pairing modulo $p^h$. Summing $M_{l-h}p^h$ over $h$ gives the summand above. Primary counts multiply.
+
+
+\sub{A simple example}
+At $b=6$, the binary and ternary counts are six and eight, respectively. Thus $B(6)=48$. Some of these operators have identical compressions on three symmetric copies. Section 16 uses that fact.
+
+\sub{From pairs to invariants}
+Write $U_1=\R I$ and $\I_{ijk}=(U_i\ot U_j\ot U_k)^G$. Displacements require the three labels to sum to zero. Each orbit of pairs supports at most one invariant, since the action is monomial and two labels determine the third. Thus $\dim(\HH^{\ot 3})^G\le B(d)$. In a nonzero block $k\mid\operatorname{lcm}(i,j)$ and likewise cyclically. If $i\le j\le k$ and $j<k$, this forces $i<j$ and $k\le j^2$.
+
+\pg{03 \quad FIXED ORDERS}{A bound for each pair of orders}
+Define a multiplicative function $C$ by $C(1)=1$ and
+\[
+ C(p^a)=(a+1)p^a-ap^{a-1},\quad a\ge1.
+\]
+\boxnote{For any two specified orders $i,j$, the number of orbits of ordered label pairs is $C(\gcd(i,j))$. Consequently $\sum_k\dim\I_{ijk}\le C(\gcd(i,j))$.}
+
+\sub{Stabilizers after reduction}
+Locally take orders $p^u,p^v$ with $u\ge v$. After dividing by the appropriate powers of $p$, the vectors are primitive modulo $p^u,p^v$ respectively when the corresponding exponent is positive. Fix the first to the first basis vector $e_1$. The stabilizer acting on the second contains the entire stabilizer of $e_1$ modulo $p^v$. Indeed one may lift a symplectic basis retaining $e_1$, rescale its lifted partner to restore pairing one, and project the other lifts onto their perpendicular complement. Repeat on the complement. These adjustments preserve the required reductions. Conversely every admissible stabilizer fixes $e_1$ modulo $p^v$.
+
+Thus the answer depends only on $v$, including the count one at zero. Subtracting consecutive total counts from Section 2 gives
+\[
+ C(p^a)+2\sum_{j=0}^{a-1}C(p^j)=(a+1)p^a+ap^{a-1}.
+\]
+The formula follows by induction, then by the Chinese remainder theorem.
+
+\sub{Bounds used below}
+With $\tau$ the divisor count, $C(u)\le u\tau(u)\le\min(u^2,2u^{3/2})$. In particular the number of rows grouped by a largest order $h$ is bounded by
+\[
+ \sum_{j=1}^h C(\gcd(j,h))\le 2h^{5/2}.
+\]
+We will use $B(d)\le 5d^{3/2}$. Geometric summation gives $B(p^a)\le (a+1)p^a(p+1)/(p-1)$. For $p\ge11$ or $a\ge11$ the factor multiplying $p^a$ is at most $p^{a/2}$, by checking the boundary and successive ratios. The product over $p=2,3,5,7$ of the maxima of $B(p^a)^2/p^{3a}$ for $0\le a\le10$ is $2904/125<25$.
+
+\pg{04 \quad CORRECTION}{Simultaneous equations on Gaussian space}
+Let $g$ be standard real Gaussian. Use centered Gaussian-orthonormal equations
+\[
+ F_i(x)=T_i[x^{l_i}]-\E T_i[g^{l_i}],\qquad
+ l_i\in\{1,2,3,4,6\},
+\]
+with symmetric tensors. Require zero trace on every pair of slots for degrees at least three. Wick pairing gives covariance $l!\langle T_i,T_j\rangle$ at equal degree $l$ and zero between degrees. In particular $\|T_i\|_{\HS}=1/\sqrt{l_i!}$. Here $\HS$ denotes Frobenius norm. A \emph{relative} flattening bound divides the operator norm of a matrix obtained by splitting the slots by the full tensor norm. Proper splits have both sides nonempty.
+
+\sub{Taylor coefficients}
+Use the columns $V_i=\nabla F_i(g)/l_i$ to form $V$. In the expansion of $F(g+Vz)-F(g)$ the coefficient $A_s$ on an ordered input tuple with output $i_0$ is
+\[
+ \binom{l_0}s T_{i_0}[g^{l_0-s},V_{i_1},\ldots,V_{i_s}],
+ \qquad l_j=\deg F_{i_j}\ \text{in this tuple}.
+\]
+Take it as zero when $l_0<s$. Thus $A_1=\operatorname{diag}(l_i)V^\top V$ and $\E A_1=I$, since a full pairing at order one cancels the factorial normalization.
+
+\sub{A fixed point}
+Split the equations into groups, ignoring empty groups. Write $\mathcal B$ for a product of closed balls about zero. Set
+\[
+ E_g(z)=F(g+Vz)-F(g)-z .
+\]
+If the constant term, the target $v$ and the supremum of the error in each group have norms summing to at most its radius, then
+\[
+ z\longmapsto z-F(g+Vz)+v
+\]
+maps $\mathcal B$ continuously into itself. Brouwer gives $F(g+Vz)=v$ at a fixed point. We seek a draw with this property by bounding expectations of suprema over whole balls. If $\|A_1-I\|_{\op}\le1$, then $\|V\|_{\op}\le\sqrt2$ and we may use the weaker bound two.
+
+\pg{05 \quad PAIRINGS}{Contractions and finite constants}
+Each coefficient starts with one center tensor joined once to each of $s$ leaf tensors. The remaining Gaussian slot counts and the normalization factor are
+\[
+ u=(l_0-s,l_1-1,\ldots,l_s-1),\qquad
+ c=\binom{l_0}s\big/\sqrt{\prod_{j=0}^s l_j!}.
+\]
+In a mean, pair all remaining slots. Self-pairs vanish by trace, and a differentiated quadratic has at most one Gaussian slot left. In a variance take two stars, deleting pairings with no edge between them since these give the squared mean. Each remaining graph is connected.
+
+\sub{Ordering rule}
+Order the vertices of a complete contraction. Each vertex with both an earlier and a later neighbor contributes at most its relative flattening bound, after factoring out the Frobenius norms. Indeed the accumulated tensor passes through the incoming-to-outgoing flattening, tensored with the identity on untouched slots. At any other vertex use the Frobenius bound. Parallel edges are treated together.
+
+\sub{Constants}
+Let $P(u)$ count loopless pairings of labeled slots. Choose one slot of a nonempty group $i$ and sum $u_jP(u-e_i-e_j)$ over $j\ne i$ with $u_j>0$, starting at one for the empty list. Odd totals give zero. The file \texttt{verify.py} checks the recurrence against inclusion--exclusion. For degrees $2,4,6$, the following bounds use $u\Vert u$ for concatenation.
+\[
+ 2^{(s+1)/2}cP(u)\le a_s\quad(s\ge2),\qquad
+ c\sqrt{P(u\Vert u)-P(u)^2}\le b_s .
+\]
+\begin{center}
+\begin{tabular}{rrr}
+\toprule $s$ & $a_s$ & $b_s$\\ \midrule
+1&0&69\\2&32&4,108\\3&634&215,000\\
+4&10,200&9,600,000\\5&121,000&320,000,000\\
+6&800,000&6,100,000,000\\\bottomrule
+\end{tabular}
+\end{center}
+The first mean is subtracted exactly. For degrees $1,2,3$ the bounds without the power of two are 2 for the higher means and 6 for all standard deviations. The combinatorial factors above precede all flattening savings.
+
+
+\pg{06 \quad LOW ORDERS}{What must be matched}
+Take $n\ge28$, $l=\lfloor(d/4)^{2/17}\rfloor$, $w=l+1$. For now $l\ge2$, so
+\[
+ 4l^{17/2}\le d<4w^{17/2}.
+\]
+All order indices below divide $d$. Split $\HH_0=L\oplus H$ into orders $1<i\le l$ and orders $i>l$. Put $b=\dim L\le l^{2n+1}$.
+
+\sub{The Haar target}
+For a Haar unit vector define $Z=\sqrt{D(D+1)}(|\psi\rangle\langle\psi|-I/D)$. For traceless Hermitians $A,B,C$ write $Z_A=\tr(AZ)$. Then
+\[
+ \E Z_A=0,\qquad \E Z_AZ_B=\tr(AB),\qquad
+ \E Z_AZ_BZ_C=\frac{\sqrt{D(D+1)}}{D+2}\tr(ABC+ACB).
+\]
+Indeed the pure Haar moment of order $j$ is the sum of copy permutations divided by $D(D+1)\cdots(D+j-1)$, by symmetric support, unitary invariance and trace one. Only cycles without fixed points remain in these traceless evaluations.
+
+Write $\mathcal T=\E Z^{\ot3}$. In the normalized Weyl basis the first pair of labels forces the third and each cyclic trace has modulus at most $D^{-1/2}$. Unitary basis changes preserve the Frobenius norm, so
+\[
+ \|\mathcal T_{LL*}\|_{\HS}\le 2b/\sqrt D,\qquad 4b/\sqrt D<10^{-3}.
+\]
+
+\sub{Auxiliary vector}
+We will choose $y=\sum_{i\le l}y_i$ in $L$ with $\|y_i\|^2=N_i$ matching $\mathcal T$ on every invariant trilinear form on $L$. Its orbit then has mean zero and covariance identity on $L$ by irreducibility. For distinct small orders we will also need well-conditioned linear constraints involving a higher order. The coordinates $y$ are auxiliary real variables. Section 10 imposes them on a pure state.
+
+Fix real orthonormal bases of invariant trilinear tensors in sorted order. For repeated orders include orthonormal bases of the subspaces symmetric in the repeated slots, extending to a basis of the full space as needed.
+
+\pg{07 \quad MATRIX CONTROL}{Bounds for the next order}
+For a unit basis tensor on $U_i\ot U_j\ot U_k$, $i<j\le k$, denote insertion of $u\in U_i$ by $A(u):U_j\to U_k$. By taking each one-slot flattening times its adjoint, Schur's lemma gives
+\[
+ \|A(u)\|_{\HS}=\|u\|/\sqrt{N_i},\qquad
+ \|A(u)\|_{\op}\le\|u\|/\sqrt{N_k}.
+\]
+For a standard Gaussian $g_i$, the expectations of $A(g_i)^\top A(g_i)$ and $A(g_i)A(g_i)^\top$ are $I/N_j$ and $I/N_k$, respectively. The first identity also polarizes across basis tensors. For a common pair $j,k$, the Hilbert--Schmidt pairing between the inserted matrices is zero for different first orders, and for the same first order equals the tensor inner product times $\|u\|^2/N_i$.
+
+\sub{A matrix moment estimate}
+Take the symmetric dilation $X$ of $A(g_i)$, with off-diagonal blocks $A(g_i),A(g_i)^\top$. Write $X=\sum_r g_r X_r$. Then $\tr\sum X_r^2=2$ and $\|\sum X_r^2\|_{\op}\le 2j^{-2n}$. Gaussian integration by parts yields
+\[
+ \E\tr X^{2p}=\sum_r\sum_{a=0}^{2p-2}
+ \E\tr(X_r X^a X_r X^{2p-2-a}) .
+\]
+For $p>1$ diagonalize $X$ and bound each absolute eigenvalue product by the weighted arithmetic mean of the two $(2p-2)$nd powers. Symmetry of the squared entries of $X_r$ bounds each sum over $r$ by $2j^{-2n}\E\tr X^{2p-2}$. Iteration gives $2(2p-1)!!(2j^{-2n})^{p-1}$.
+
+With $p=16$, except with probability below $0.001$ we have simultaneously
+\[
+ \|A(g_i)\|_{\op}\le16j^{1-15n/16}.
+\]
+Indeed sum $2(31!!)2^{15}16^{-32}j^{-32}$ over at most $2j^{5/2}$ maps per $j$ by Section 3. After moving $g_i$ by at most $8\sqrt{2i^{5/2}}$, the extra cost is at most $16j^{5/4-n}$. We retain the bound $32j^{1-15n/16}$.
+
+\sub{Why the order of the choices matters}
+At stage $i$ these matrix events involve only the current Gaussian and previously fixed bases. The estimate uses no distributional assumption on earlier corrected coordinates. The next stage will instead condition on their actual values.
+
+\pg{08 \quad MIXED EQUATIONS}{Controlling a family of Gram matrices}
+For each $k$ form columns
+\[
+ W_T=A_T(y_i)y_j\in U_k,\qquad 1<i<j<k,\qquad j\le l ,
+\]
+one per basis tensor $T$. There are at most $2k^{5/2}$ by Section 3. Reveal them as $j$ increases. At stage $j$ work with a fresh Gaussian $g_j$, the earlier $y_i$ being fixed. Previously revealed columns for the same $k$ are required to have Gram matrix within $1/10$ of identity in operator norm.
+
+\sub{Random entries}
+At a new endpoint the matrix $A_T(y_i)$ has Frobenius norm one and operator norm at most
+\[
+ 32j^{-25}\le k^{-10},
+\]
+since $k\le j^2$ and $j\ge3$. A new--new Gram entry before correction has expectation equal to the matching identity entry by Section 7. A new--old entry has mean zero. A centered Gaussian quadratic with matrix $M$ has variance $2\|\operatorname{sym}M\|_{\HS}^2$. Thus the new--new variance is at most $2k^{-20}$. The new--old variance is at most $4k^{-20}$ since an old column has norm at most two.
+
+For all newly revealed entries take tolerance $k^{-5}$. Chebyshev and the union bound cost at most
+\[
+ 16\sum_{k\ge4} k^{-5}<1/25
+\]
+at this stage, including the orders beyond $l$.
+
+\sub{Moving to the exact solution}
+A change in $g_j$ of at most $8\sqrt{2j^{5/2}}$ moves each column by at most $363 j^{-23.75}\le k^{-9}$. Each new entry changes by at most $5k^{-9}$ using the pre-move norm bounds. Older entries are unchanged. Thus the final defect is at most
+\[
+ 2k^{5/2}(k^{-5}+5k^{-9})<1/10 .
+\]
+This also proves the induction hypothesis for any prefix. Inverting the positive square root of a Gram matrix now costs less than two in operator norm. Only columns with earlier endpoints are used to define the equations of the present stage.
+
+\pg{09 \quad INDUCTION}{Solving the small orders}
+At order $h\le l$, with variable $x\in U_h$, use the following Gaussian-normalized equations. Group the cubic tensors by their largest order. All cubic right sides are the corresponding entries of $\mathcal T$ with the same normalization and changes of basis as on the left.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Impose $(\|x\|^2-N_h)/\sqrt{2N_h}=0$.
+\item Use $T[x,x,x]/\sqrt6$ for symmetric $hhh$ tensors. Each trace would be a fixed vector and therefore vanishes.
+\item For $i<h$ use $T[y_i,x,x]/\sqrt2$ for $ihh$ tensors symmetric in the last two slots. Their traces vanish for the same reason. Section 7 makes their matrices orthonormal and orthogonal to the norm row.
+\item For $i<j<h$ use the linear rows $\langle W_T,x\rangle$, multiplying the list by the inverse square root of its Gram matrix.
+\end{itemize}
+These rows are Gaussian-orthonormal. There are $m\le2h^{5/2}$ by Section 3, with $j=1$ paying for the norm. The target norm is at most $2\|\mathcal T_{LL*}\|_{\HS}$. Nonlinear relative flattenings are bounded by $u=2\cdot2^{-28}$ at $h=2$ and $u=32h^{-25}$ otherwise, by irreducibility and Section 7.
+
+At order one a connected two-star graph has an internal vertex. At orders two and three put a leaf before and another after each center to use both center bounds in a variance, or the one center bound in a mean. Section 5 and summing entrywise second moments give
+\[
+ \E\|A_1-I\|_{\HS}\le 6m\sqrt u<0.01,\qquad
+ \frac{\E\sup_{\|z\|\le4\sqrt m}\|E_g(z)\|}{\sqrt m}
+ \le 24m\sqrt u+8[(4m)^2+(4m)^3]u<0.03.
+\]
+Indeed the coefficient array has $m^{s+1}$ entries. Check the upper powers at $h=2,3$.
+
+Require these two random quantities before expectation to be at most one, and $\|F(g)\|\le2\sqrt m$. Markov costs less than $0.01+0.03+1/4$. Adding the failures of Sections 7--8 still gives less than one. Section 4 supplies the solution within $8\sqrt m$. This completes the induction and gives the vector of Section 6.
+
+
+\pg{10 \quad PURE STATES}{Equations on a single vector}
+Use $x\in\C^D$ in real coordinates with a standard real Gaussian as reference. For a unit Hermitian matrix $A$ in Frobenius norm put
+\[
+ q_A(x)=(x^\dagger Ax-2\tr A)/2,\qquad
+ \lambda=\sqrt{D/(D+1)}.
+\]
+These quadratics are centered with covariance $\tr(AB)$, since the real symmetric matrix is the realification of $A$ divided by two.
+
+\sub{Prescribed quadratics}
+Use $A=I/\sqrt D$ with target zero, and a real orthonormal basis of $L$ with targets $\lambda\langle A,y\rangle$. There are $P=b+1$ such rows and their target norm is at most $\sqrt P$. Form the basis by pairing adjoint normalized Weyls and taking normalized real and imaginary Hermitian parts, adjusting phases at self-inverse labels. The relative operator bound for each real quadratic is $\eta=D^{-1/2}$, since the complex matrix norm is at most $\sqrt{2/D}$ and the realification multiplies the Frobenius norm by $\sqrt2$.
+
+\sub{Ordinary rows}
+Call a symmetric tensor primitive if contracting any two slots against the real symmetric matrix for $I$ or any $A\in L$ gives zero. Use orthonormal tensor bases, dividing degree $r$ evaluations by $\sqrt{r!}$.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Take the invariant primitive sextics with target zero.
+\item Take invariant primitive quartics and invariant tensors in $L$ tensored with the primitive quartics. In the latter insert $y$ in the coefficient slot. Use target zero throughout.
+\item For each $k>l$, take the $W_T$ of Section 8 and whiten them into orthonormal rows. Use $q_{W_T}$ with targets $\lambda\langle T,\mathcal T\rangle$ and apply the identical whitening to these targets.
+\end{enumerate}
+Insertion in the second group is isometric. Indeed the inner product after insertion is unchanged when $y$ is rotated by $G$, hence equals its average, which uses covariance identity on $L$. The cross term with an invariant quartic averages to zero. Thus all rows are Gaussian-orthonormal. The quadratic blocks are orthogonal because their matrix supports are disjoint. The ordinary target norm is below $0.001$.
+
+\pg{11 \quad SUFFICIENCY}{Why these equations give a design}
+The identity row fixes $\|x\|^2=2D$. For $\psi=x/\sqrt{2D}$ and traceless $A$ we have $q_A(x)=\lambda Z_A(\psi)$. Thus the low coordinates of $Z$ are exactly $y$. The $W_T$ rows impose the trilinear tests with two low orders and one high order. Equal low orders cannot produce a higher third order.
+
+\sub{Decomposing a test}
+Equality of the twirled third moments can be tested by all real invariant homogeneous sextic polynomials. Indeed pairing with a Hermitian test operator gives such a polynomial after group averaging. On symmetric tensors the adjoint of contraction against a quadratic matrix is symmetrized multiplication by that matrix. Consequently the orthogonal complement of the joint kernel is the sum of the multiplication images.
+
+Apply this splitting in degree six and again in degree four, retaining coefficient slots. Take the uncentered forms $x^\dagger A x$ here. Multiplication is equivariant, so one may average any preimage over $G$ to obtain invariant coefficients. Every invariant test is a sum of the following types.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item A primitive invariant sextic.
+\item A primitive quartic times an identity or low form, summed with invariant coefficients.
+\item Two identity or low forms times a quadratic, with invariant coefficients. Phase invariance makes the remaining quadratic Hermitian, because the coefficient spaces carry trivial scalar phase.
+\end{itemize}
+The first two types have Haar mean zero. A primitive tensor is harmonic since the identity contraction vanishes. In the second type at least two of the four quartic slots pair internally in any spherical moment, forcing a trace. These tests vanish at the constructed point by Section 10, using the fixed values of the identity and low forms.
+
+The last type reduces on the fixed sphere to constants and tests of $Z$ up to degree three. Its first moment matches since no traceless vector is fixed. At order two a low--high test vanishes by inequivalence and the low covariance is exact. At order three the tests are precisely those of Sections 9--10. Thus the full moment follows once existence for Section 10 is established.
+
+\pg{12 \quad FLATTENINGS}{Small singular values by symmetry}
+Use the side of a flattening with at most three slots. The following discussion applies to the ordinary primitive rows. Complexifying the real space gives a defining type and its conjugate, of phase charges $+1$ and $-1$. For invariant tensors the flattening times its adjoint on the small side commutes with $G$. On total charge $c\ne0$, any nonzero invariant subspace has dimension at least $(d/\gcd(d,c))^n$. Indeed choose a simultaneous eigenvector for clocks and shift it independently along each coordinate. The eigenvalues change by the charge-$c$ character, giving that many distinct eigenvalue lists.
+
+Consequently on nonzero charge the relative bound is $(3/d)^{n/2}$ by summing squared singular values. For quartics with a coefficient in $L$, retain that slot on the other side before inserting $y$. The same argument for the invariant tensor gives $(2/d)^{n/2}$ before substitution. The bound after combining the two quartic types is at most $2l^{n+1/2}(3/d)^{n/2}$, since $\|y\|=\sqrt b$.
+
+\sub{Zero charge}
+The small side must be a pair of opposite types. In the symmetric real two-slot space the phase-fixed part is isometric to Hermitian matrices by realification divided by $\sqrt2$. In the complex coordinates the two mixed orientations agree after exchange of the slots, so primitivity removes $U_1$ and $L$ from each. The invariant sextic relative bound on the remaining pair is at most $\sqrt2 w^{-n}$ by the dimensions $N_j$.
+
+For counting, fixing a balanced arrangement of defining and conjugate slots determines a symmetric phase-invariant tensor. Grouping them into opposite pairs embeds the complexified invariant primitive sextic space into the complexification of $(H^{\ot3})^G$. Quartic coefficient tensors similarly embed into that of $((U_1\oplus L)\ot H\ot H)^G$. Thus each dimension is at most $B(d)$. For operator norms we use the orthogonal projection onto mixed pairs in the real tensor norm. Projection can only decrease the Frobenius norm.
+
+\sub{High-order quadratic rows}
+All $W_T$ used here involve $k\le l^2$. The support contains at most $l^{4n+2}$ labels. Expanding in normalized Weyls and using Cauchy--Schwarz gives relative bound $2l^{2n+1}/\sqrt D$ for every unit combination.
+
+\pg{13 \quad SEPARATION}{Three groups with different bounds}
+For the mixed-to-mixed quartic flattening, fix high orders $j\le k$ and view the block as a map $U_j\to U_k$. In the coefficient tensor before insertion use orthonormal bases of the invariant blocks with first order $i\le l$. There are at most $C(\gcd(j,k))\le2j^{3/2}$ basis maps for the block. Section 7 gives the bound $32j^{1-15n/16}$ per substituted map. The identity coefficient is normalized so insertion of its unit vector just gives the invariant quartic, with bound $\sqrt2 j^{-n}$.
+
+Hence the block norm is at most $48j^{7/4-15n/16}$ times the coefficient norm on that block. The reversed block obeys the transpose estimate. The full operator norm is at most the Frobenius norm of the array of block bounds by Cauchy--Schwarz. The squared coefficient norms over ordered blocks sum to at most one for a unit tensor, by Section 12.
+
+\sub{The split}
+Take the kernel, in the combined quartic coefficient space, of projection onto mixed blocks with $\min(j,k)<w^{5/2}$. Use orthonormal bases of this kernel and its orthogonal complement. Put $\delta=2w^{-n}$. The counts and relative bounds are
+\begin{center}
+\begin{tabular}{llr}
+\toprule Group & Rows & Bound\\\midrule
+$m$ & invariant sextics & $\delta$\\
+    & kernel quartics & $\delta^2$\\
+$q$ & other quartics and $W$ quadratics & $\sqrt\delta$\\
+$P$ & prescribed quadratics individually & $\eta\le\delta^2$\\\bottomrule
+\end{tabular}
+\end{center}
+These bounds hold for unit mixtures within each ordinary group of one degree. For the block estimate use $j\ge w$ or $j\ge w^{5/2}$. At $n=28$ the exponent is below $-24$, and $48w^{-60}<w^{-56}$ for $w\ge3$. Both the charged and $W$ bounds of Section 12 are at most $w^{-2n}$, using $d\ge4l^{17/2}$ and $w/l\le3/2$. The ratios decrease with $n$.
+
+We have $m\le2B(d)$ and $P\le l^{2n}(1+l/(2n+1))$ by summing powers. For $q$ count $i\le l$, $j<w^{5/2}$ and all third orders. The $W$ rows use $j\le l$ while quartics use $j>l$. Count only the sorted mixed blocks since transposes are determined. Thus
+\[
+ q\le \sum_{i\le l,\ j<w^{5/2}}C(\gcd(i,j))
+ \le lw^{5/2}\sum_{v\le l}C(v)/v^2\le l^2 w^{5/2}.
+\]
+
+
+\pg{14 \quad ORDERING}{The weighted contraction estimate}
+For $r,s,u$ inputs respectively from the $m,q,P$ groups, we need the following bounds on products of relative flattenings from Section 5.
+\[
+ \text{mean}\ \ \delta^{r/2+s/4}\eta^{u/2}\quad (r+s+u\ge2),
+ \qquad
+ \text{variance}\ \ \delta^{2r+s}\eta^u .
+\]
+Write $\eta=\delta^R$, $R\ge2$. In units of the exponent of $\delta$, the available amounts at interior vertices are $1,2,1/2,R$ in the four rows of the preceding table. An individual leaf must contribute $1,1/2,R/2$ according to its group in a variance and $1/2,1/4,R/2$ in a mean.
+
+\sub{Order the components}
+Delete the centers. Each leaf has a required edge to its own center. Each component touching only one center has an even number of attachments by parity. Place it before its center, starting with its smallest available amount, then in connected order. All except the first are interior. Reverse this order for components on the right.
+
+In a variance put each component touching both centers between them. Put left leaves first by decreasing distance to the right leaves or right center through that component. Put right leaves last by increasing distance from the left leaves or left center. Every leaf has its required neighbor and a step in the other direction, so all are interior.
+
+\sub{Paying for endpoints}
+A singleton prescribed leaf is zero by primitivity, since two edges to a quadratic would isolate two vertices. For a variance, a one-sided component loses at most one unit. With one prescribed leaf, place it internally and use its spare $R/2$ to cover the endpoint. With two or more prescribed leaves they can cover one another. With two attachments the deficit is at most $1/2$. Start from a $q$ leaf if present. Otherwise an interior kernel quartic gives a spare unit. A lone quartic cannot attach by two edges. A component entirely of invariant sextics with two attachments contributes zero since the symmetric incoming matrix is invariant, hence scalar, and the center is trace-free.
+
+At least two slots per center link the two sides by connectedness and parity. With one branch the center pays its deficit, and with two it is a sextic and pays both halves. \par For a mean, every component of size at least two earns at least half its total available amount. A singleton costs $1/4$ with two attachments and at most $1/2$ with four. If there are several components put them on both sides of the center. A quartic center pays two quarters and a sextic pays at most one unit. A sole component has size at least two.
+
+\pg{15 \quad EXISTENCE}{Putting the three groups together}
+Take radii $4\sqrt m,4\sqrt q,4\sqrt P$, omitting empty groups. Define
+\[
+ S=m\delta+q\sqrt\delta+P\sqrt\eta,\qquad
+ W=\sqrt{m\delta}+\sqrt{q\sqrt\delta}+P\sqrt\eta .
+\]
+For each output group of size $M$, the proposed bound is
+\[
+ \frac{\E\sup_{\mathcal B}\|(E_g)_{\rm group}\|}{\sqrt M}
+ \le\sum_{k=1}^6\big[b_k(4S)^k+a_k(4W)^k\big].
+\]
+
+\sub{Summing the coefficients}
+Fix an ordered choice of input groups. For the centered part, sum the variances over the output and input indices and take the square root. This bounds the expected Frobenius norm without any independence assumption. Each input of group size $p$ costs $\sqrt p$ in this count and $4\sqrt p$ from its radius. The $\sqrt M$ cancels. Section 14 supplies respectively $\delta,\sqrt\delta,\sqrt\eta$ per input after the square root. Summing the ordered choices gives the first term.
+
+For a mean, test the output and inputs against unit vectors. In each ordinary group split by degree, at cost at most $\sqrt2$ per index, already included in $a_k$. Apply Section 14 directly to these combinations. A prescribed input is expanded individually with $\ell^1$ cost $\sqrt P$ before its radius. For prescribed outputs use the individual bounds and cancel the resulting $\sqrt P$ by the normalization. For ordinary outputs simply drop the divisor $\sqrt M\ge1$. These give the second term.
+
+\sub{Numerical margin}
+At $w=3,n=28$, the upper bounds of Section 13 and $B(d)\le5d^{3/2}$ give
+\[
+ S<0.000033,\qquad W<0.0073,\qquad
+ \sum_{k=1}^6[b_k(4S)^k+a_k(4W)^k]<0.063 .
+\]
+The last test uses the unrounded upper bounds. Each majorant decreases with $w,n$. For example $m\delta\le160w^{12.75-n}$.
+
+Require errors at most $\sqrt M$, ordinary constant terms at most $2.5\sqrt M$, and the prescribed constant term at most $2\sqrt P$. The union bound costs less than $3(0.063)+2(4/25)+1/4=0.759$. Section 10 bounds the targets. The fixed point of Section 4 and sufficiency in Section 11 finish the range $l\ge2$.
+
+\pg{16 \quad INITIAL RANGE}{Small local dimensions}
+For $4\le d\le1448$ take the least prime divisor $p$ of $d$ and put
+\[
+ R_0=\min\{(d/\max(\gcd(2,d),\gcd(3,d)))^n,\ p^{2n}-1\}.
+\]
+Only invariant harmonic quartics and sextics are needed, since invariant quadratics are scalar. This follows by splitting off multiples of the norm squared as in Section 11. For their count $m_0$ we have $m_0+1\le B(d)$ by homogenization to degree six, using orthogonality of harmonics on the sphere. Relative flattenings are bounded by $1/\sqrt{R_0}$ as in Section 12. In the mixed case every nonidentity orbit has size at least $p^{2n}-1$ by reduction on a nonzero primary component.
+
+\sub{A one-group test}
+Assume $m_0>0$. In a connected contraction a cut vertex would separate a component attached by exactly two edges, by parity and maximum degree six. The corresponding symmetric insertion is scalar and gives zero. Without a cut, all but two vertices can be made interior. Start with a cycle in path order. Each remaining component touches two distinct placed vertices, so insert a connecting path between them and repeat. For two vertices use the Frobenius bound.
+
+Take $r=2\sqrt{m_0}$. With $\sqrt{R_0}\ge400m_0$, Sections 4--5 therefore give
+\[
+ \frac{\E\sup_{\|z\|\le r}\|F(g+Vz)-z\|}{r}
+ \le \tfrac12+\sum_{k=1}^6(2/400)^{k-1}(a_k+b_k/400)<0.93 .
+\]
+Indeed the mean saves $R_0^{-(k-1)/2}$ and the variance saves $R_0^{-k}$. Also $\Pr(\|g\|^2\le r^2)\le4/D$ by Chebyshev, as $D\ge R_0\ge160000m_0^2$. At a successful fixed point the vector is nonzero since $\langle g,g+Vz\rangle=\|g\|^2+\langle F(g),z\rangle>0$. Normalize it.
+
+\texttt{verify.py} checks the criterion at 28 using $B(d)-1$ except at six. At six, the Chinese remainder decomposition gives the product of binary and ternary Clifford actions as a subgroup up to phases. The six binary permutations exhaust the binary three-copy commutant by independence and $B(2)=6$. On compression to the symmetric cube each binary permutation transfers to its inverse on the ternary side, so $m_0+1\le B(3)=8$ suffices there.
+
+\pg{17 \quad REVIEW}{Boundary cases and reproduction}
+\sub{Two and three levels}
+For $d=2$ the permutations compress to scalars. For $d=3$, $B(3)=8$. The five independent permutation differences vanish on compression. An additional element of its kernel is
+\[
+ (I-P_{12})\sum_v W_v^{\ot3},
+\]
+where $P_{12}$ exchanges the first two copies. Indeed the Weyls have cube identity, so conjugation phases cube to one. This element is independent of the permutations. On the basis triple $(0,e_1,-e_1)$ it has a nonzero entry to the same ordered triple shifted by $e_2$ in every slot. All clocks contribute the same phase since the inputs sum to zero, and the exchanged term cannot give that output. Thus there is at most one real nonconstant test besides the scalar on the symmetric cube. Its sphere average is attained by continuity. This completes the proposed argument.
+
+\sub{How to check the draft}
+Run \texttt{python3 -B verify.py} from the repository root with assertions enabled. It checks numerical inequalities and the two pairing counts. The two C++ programs separately test label orbits and graph orderings. The file \texttt{checks.txt} contains the reference output. The larger graph orders are sampled. These calculations do not verify the general representation theory, the fixed-point construction or the proposed theorem.
+
+\boxnote{\textbf{Review priorities.} Please check the Gram induction in Sections 7--9, the real and complex identifications in Sections 11--13, and the use of individual versus combined quadratic bounds in Sections 14--15. A counterexample to a supporting estimate would require reassessing the proof even if all programs pass.}
+
+\sub{Related work}
+{\small
+E. Hostens, J. Dehaene and B. De Moor, \emph{Stabilizer states and Clifford operations for systems of arbitrary dimensions, and modular arithmetic}, \href{https://arxiv.org/abs/quant-ph/0408190}{arXiv:quant-ph/0408190}.
+
+D. Gross, S. Nezami and M. Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, \href{https://arxiv.org/abs/1712.08628}{arXiv:1712.08628}.
+
+H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, \href{https://arxiv.org/abs/2410.13575}{arXiv:2410.13575}. Their odd-prime setting motivates the orbit question. The present draft uses cyclic labels throughout.}
+\end{document}
+
