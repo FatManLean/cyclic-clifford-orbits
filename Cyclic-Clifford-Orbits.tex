@@ -10,7 +10,7 @@
 \hypersetup{pdftitle={A uniform particle threshold for Clifford orbit 3-designs},pdfauthor={FatManLean (project direction)}}
 \pagestyle{fancy}\fancyhf{}
 \lhead{\sffamily\bfseries\small\color{sea} QUANTUM INFORMATION \quad / \quad DESIGNS}
-\rhead{\sffamily\small\color{ink}Uniform threshold \quad / \quad Research draft 1}
+\rhead{\sffamily\small\color{ink}Uniform threshold \quad / \quad Research draft 2}
 \lfoot{\sffamily\small FatManLean \quad / \quad Uniform threshold}
 \rfoot{\sffamily\small\color{sea} \thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -73,10 +73,10 @@ The main obstacle is the presence of many Weyl operators of small additive order
 \sub{Scope and reading guide}
 The threshold is deliberately large. This argument gives no efficient circuit and leaves open a common orbit bound valid also for every smaller particle count. For example, it does not decide the full one-particle problem.
 
-Sections 1--3 count the invariant equations. Sections 4--5 set up a correction of Gaussian vectors. Sections 6--9 prescribe matrix coordinates and Sections 10--15 pass to a pure state. Section 16 handles the finite initial range. The final page lists checks and review questions.
+Sections 1--3 count the invariant equations. Sections 4--5 set up a correction of Gaussian vectors. Sections 6--9 prescribe matrix coordinates and Sections 10--15 pass to a pure state. Sections 16--17 handle the initial range and verification. Section 18 describes prior results.
 
 \pg{01 \quad REPRESENTATIONS}{The spaces indexed by additive order}
-Let $A=(\Z/d\Z)^n$. On $\C^D$ write
+For the cyclic convention see [1]. Let $A=(\Z/d\Z)^n$. On $\C^D$ write
 \[
  W_{u,v}|x\rangle=\exp(2\pi i\,v\cdot x/d)|x+u\rangle,\qquad x,u,v\in A .
 \]
@@ -287,7 +287,7 @@ At order one a connected two-star graph has an internal vertex. At orders two an
  \frac{\E\sup_{\|z\|\le4\sqrt m}\|E_g(z)\|}{\sqrt m}
  \le 24m\sqrt u+8[(4m)^2+(4m)^3]u<0.03.
 \]
-Indeed the coefficient array has $m^{s+1}$ entries. Check the upper powers at $h=2,3$.
+The coefficient array has $m^{s+1}$ entries. Substituting $m=2h^{5/2}$ in the second majorant gives bounds below $0.029084$ at $h=2$ and $0.005190$ at $h=3$. Each power of $h$ in it decreases for $h\ge3$.
 
 Require these two random quantities before expectation to be at most one, and $\|F(g)\|\le2\sqrt m$. Markov costs less than $0.01+0.03+1/4$. Adding the failures of Sections 7--8 still gives less than one. Section 4 supplies the solution within $8\sqrt m$. This completes the induction and gives the vector of Section 6.
 
@@ -383,7 +383,9 @@ In a variance put each component touching both centers between them. Put left le
 \sub{Paying for endpoints}
 A singleton prescribed leaf is zero by primitivity, since two edges to a quadratic would isolate two vertices. For a variance, a one-sided component loses at most one unit. With one prescribed leaf, place it internally and use its spare $R/2$ to cover the endpoint. With two or more prescribed leaves they can cover one another. With two attachments the deficit is at most $1/2$. Start from a $q$ leaf if present. Otherwise an interior kernel quartic gives a spare unit. A lone quartic cannot attach by two edges. A component entirely of invariant sextics with two attachments contributes zero since the symmetric incoming matrix is invariant, hence scalar, and the center is trace-free.
 
-At least two slots per center link the two sides by connectedness and parity. With one branch the center pays its deficit, and with two it is a sextic and pays both halves. \par For a mean, every component of size at least two earns at least half its total available amount. A singleton costs $1/4$ with two attachments and at most $1/2$ with four. If there are several components put them on both sides of the center. A quartic center pays two quarters and a sextic pays at most one unit. A sole component has size at least two.
+In a variance, connectedness and parity reserve at least two slots of each center for links between the stars. A quadratic center, including a prescribed one, cannot also carry a one-sided branch, which would need two further slots. With one branch the center pays its deficit, and with two it is a sextic and pays both halves.
+
+For a mean, every component of size at least two earns at least half its total available amount. A singleton costs $1/4$ with two attachments and at most $1/2$ with four. If there are several components put them on both sides of the center. A quartic center pays two quarters and a sextic pays at most one unit. A sole component has size at least two.
 
 \pg{15 \quad EXISTENCE}{Putting the three groups together}
 Take radii $4\sqrt m,4\sqrt q,4\sqrt P$, omitting empty groups. Define
@@ -408,7 +410,7 @@ At $w=3,n=28$, the upper bounds of Section 13 and $B(d)\le5d^{3/2}$ give
  S<0.000033,\qquad W<0.0073,\qquad
  \sum_{k=1}^6[b_k(4S)^k+a_k(4W)^k]<0.063 .
 \]
-The last test uses the unrounded upper bounds. Each majorant decreases with $w,n$. For example $m\delta\le160w^{12.75-n}$.
+Using the rational upper bounds before rounding $S,W$ for display, the sum is less than $0.060796$. Each majorant decreases with $w,n$. For example $m\delta\le160w^{12.75-n}$.
 
 Require errors at most $\sqrt M$, ordinary constant terms at most $2.5\sqrt M$, and the prescribed constant term at most $2\sqrt P$. The union bound costs less than $3(0.063)+2(4/25)+1/4=0.759$. Section 10 bounds the targets. The fixed point of Section 4 and sufficiency in Section 11 finish the range $l\ge2$.
 
@@ -433,23 +435,42 @@ Indeed the mean saves $R_0^{-(k-1)/2}$ and the variance saves $R_0^{-k}$. Also $
 
 \pg{17 \quad REVIEW}{Boundary cases and reproduction}
 \sub{Two and three levels}
-For $d=2$ the permutations compress to scalars. For $d=3$, $B(3)=8$. The five independent permutation differences vanish on compression. An additional element of its kernel is
+For $d=2$ the permutations compress to scalars. The stronger unitary 3-design result for multiqubit Cliffords is known [2,3]. For $d=3$, $B(3)=8$. The five independent permutation differences vanish on compression. An additional element of its kernel is
 \[
  (I-P_{12})\sum_v W_v^{\ot3},
 \]
-where $P_{12}$ exchanges the first two copies. Indeed the Weyls have cube identity, so conjugation phases cube to one. This element is independent of the permutations. On the basis triple $(0,e_1,-e_1)$ it has a nonzero entry to the same ordered triple shifted by $e_2$ in every slot. All clocks contribute the same phase since the inputs sum to zero, and the exchanged term cannot give that output. Thus there is at most one real nonconstant test besides the scalar on the symmetric cube. Its sphere average is attained by continuity. This completes the proposed argument.
+where $P_{12}$ exchanges the first two copies. Indeed the Weyls have cube identity, so conjugation phases cube to one. This element is independent of the permutations. On the basis triple $(0,e_1,-e_1)$ it has a nonzero entry to the same ordered triple shifted by $e_2$ in every slot. All clocks contribute the same phase since the inputs sum to zero, and the exchanged term cannot give that output. Thus there is at most one real nonconstant test besides the scalar on the symmetric cube. Its sphere average is attained by continuity. Gross, Nezami and Walter [5, Remark 6.4] already used continuity to obtain a single orbit for $d=3$ and every $n\ge2$. This completes the proposed argument.
 
 \sub{How to check the draft}
-Run \texttt{python3 -B verify.py} from the repository root with assertions enabled. It checks numerical inequalities and the two pairing counts. The two C++ programs separately test label orbits and graph orderings. The file \texttt{checks.txt} contains the reference output. The larger graph orders are sampled. These calculations do not verify the general representation theory, the fixed-point construction or the proposed theorem.
+In the folder containing \texttt{verify.py}, use Python 3.9 or newer with assertions enabled and GNU g++ with C++17 support. Run
+\[
+ \texttt{python3 -B verify.py -{}-replay}
+\]
+This checks the SHA-256 inventory, runs the Python tests, compiles and runs both C++ programs, and compares their combined output with \texttt{checks.txt}. Running \texttt{python3 -B verify.py} alone checks the arithmetic and pairing counts. The larger graph orders are sampled. A match confirms the recorded tests. It cannot certify the general theorem or detect every change that preserves the printed output and has a new inventory.
 
 \boxnote{\textbf{Review priorities.} Please check the Gram induction in Sections 7--9, the real and complex identifications in Sections 11--13, and the use of individual versus combined quadratic bounds in Sections 14--15. A counterexample to a supporting estimate would require reassessing the proof even if all programs pass.}
 
-\sub{Related work}
+\pg{18 \quad CONTEXT}{Related results and references}
+\sub{Which cases were known?}
+For qubits, Zhu [2] and Webb [3] proved the unitary 3-design property, which gives the state result for every starting ray. Kueng and Gross [4] proved the projective 3-design property for qubit stabilizer states. For qutrits, [5, Remark 6.4] already gives a single starting ray in the particle range of this paper.
+
+For composite cyclic local dimensions the Clifford group fails to be a unitary 2-design [6]. Thus the second-moment equality for the chosen state needs justification. The third-moment identity here implies it by tracing out one copy. There is no assertion that the group matches Haar averages of arbitrary unitary tests.
+
+For odd primes, Zhu, Mao and Yi [7, Section X C] discuss an $O(d)$ orbit bound from [5] and ask about a constant independent of $d$. Here the proposed one-orbit result applies to cyclic local dimensions at $n\ge28$. It leaves the general small-particle question open.
+
+\sub{References}
 {\small
-E. Hostens, J. Dehaene and B. De Moor, \emph{Stabilizer states and Clifford operations for systems of arbitrary dimensions, and modular arithmetic}, \href{https://arxiv.org/abs/quant-ph/0408190}{arXiv:quant-ph/0408190}.
+[1] E. Hostens, J. Dehaene and B. De Moor. \emph{Stabilizer states and Clifford operations for systems of arbitrary dimensions, and modular arithmetic}. \href{https://arxiv.org/abs/quant-ph/0408190}{arXiv:quant-ph/0408190}.
 
-D. Gross, S. Nezami and M. Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, \href{https://arxiv.org/abs/1712.08628}{arXiv:1712.08628}.
+[2] H. Zhu. \emph{Multiqubit Clifford groups are unitary 3-designs}. \href{https://arxiv.org/abs/1510.02619}{arXiv:1510.02619}.
 
-H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, \href{https://arxiv.org/abs/2410.13575}{arXiv:2410.13575}. Their odd-prime setting motivates the orbit question. The present draft uses cyclic labels throughout.}
+[3] Z. Webb. \emph{The Clifford group forms a unitary 3-design}. \href{https://arxiv.org/abs/1510.02769}{arXiv:1510.02769}.
+
+[4] R. Kueng and D. Gross. \emph{Qubit stabilizer states are complex projective 3-designs}. \href{https://arxiv.org/abs/1510.02767}{arXiv:1510.02767}.
+
+[5] D. Gross, S. Nezami and M. Walter. \emph{Schur--Weyl duality for the Clifford group with applications: Property testing, a robust Hudson theorem, and de Finetti representations}. \href{https://doi.org/10.1007/s00220-021-04118-7}{Commun. Math. Phys. 385, 1325--1393 (2021)}. See Remark 6.4 in the published version. \href{https://arxiv.org/abs/1712.08628}{arXiv:\allowbreak 1712.08628}.
+
+[6] M. A. Graydon, J. Skanes-Norman and J. J. Wallman. \emph{Clifford groups are not always 2-designs}. \href{https://arxiv.org/abs/2108.04200}{arXiv:2108.04200}.
+
+[7] H. Zhu, C. Mao and C. Yi. \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}. \href{https://doi.org/10.1007/s00220-026-05583-8}{Commun. Math. Phys. 407, 242 (2026)}. \href{https://arxiv.org/abs/2410.13575}{arXiv:2410.13575}.}
 \end{document}
-

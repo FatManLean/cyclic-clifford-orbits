@@ -139,7 +139,10 @@ def low():
         m=2*h*h*upper(F(h))
         u=F(2,2**28) if h==2 else F(32,h**25)
         b=4*m*6*upper(u)+8*((4*m)**2+(4*m)**3)*u
-        assert b<F(3,100)
+        # Strict rational upper bounds used in Section 9, before display rounding.
+        limit={2:29084,3:5190}[h]
+        assert b<F(limit,10**6)<F(3,100)
+        print('Section 9 h=%d error majorant < 0.%06d PASS'%(h,limit))
         assert m*6*upper(u)<F(1,100)
     tail=2*prod(range(1,32,2))*2**15* F(1,16**32) * 2
     assert tail<F(1,1000)
@@ -171,7 +174,8 @@ def lift():
     W=upper(mdelta)+upper(qdelta)+pp
     assert S<F(33,10**6) and W<F(73,10000)
     E=sum(b*(4*S)**k+a*(4*W)**k for k,(b,a) in enumerate(zip(SD,MEAN),1))
-    assert E<F(63,1000)
+    assert E<F(60796,10**6)<F(63,1000)
+    print('Section 15 w=3 n=28 error majorant < 0.060796 PASS')
     assert 3*E+F(1,4)+2*F(4,25)<1
     print('Pure lift, S < 33/1000000, W < 73/10000, E < 63/1000 PASS')
     print('Total exclusion probability <',3*F(63,1000)+F(1,4)+2*F(4,25),'PASS')
