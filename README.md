@@ -1,6 +1,6 @@
 # A uniform particle threshold for Clifford orbit 3-designs
 
-**Research draft 1, open for independent review** · [Read the paper](Cyclic-Clifford-Orbits.pdf) · [LaTeX source](Cyclic-Clifford-Orbits.tex) · [Reference output](checks.txt)
+**Research draft 2, open for independent review** · [Read the paper](Cyclic-Clifford-Orbits.pdf) · [LaTeX source](Cyclic-Clifford-Orbits.tex) · [Reference output](checks.txt)
 
 Can one starting state reproduce all the measurement averages of three identical copies of a uniformly random pure state, if we randomize the starting state with Clifford operations?
 
@@ -21,19 +21,19 @@ This concerns a state design. It gives no general unitary-design claim, efficien
 | 6–9 | Simultaneous control of future equations while correcting low orders |
 | 10–13 | Which polynomial tests suffice, and how the mixed matrix bounds survive projection |
 | 14–15 | Graph ordering and the distinction between bounds for individual rows and their linear combinations |
-| 16–17 | The starting range, including d = 2, 3 and 6 |
+| 16–18 | The starting range, including d = 2, 3 and 6, verification and prior work |
 
 A useful review would identify the first unsupported implication, give a counterexample or correction if available, and say which downstream conclusions it affects.
 
 ## Reproduction
 
-From a clean copy with Python 3.9 or newer and GNU g++ with C++17 support, run
+Use a clean copy with Python 3.9 or newer, assertions enabled and GNU g++ with C++17 support. From the folder containing `verify.py`, run
 
 ```sh
 python3 -B verify.py --replay
 ```
 
-This checks the seven entries of [SHA256SUMS.txt](SHA256SUMS.txt), runs the Python arithmetic checks, compiles and runs both C++ programs in a temporary directory, and compares their combined output with [checks.txt](checks.txt). Use the supplied bytes, including line endings. Assertions must be enabled. For the Python portion alone, run `python3 -B verify.py`.
+This checks the seven entries of [SHA256SUMS.txt](SHA256SUMS.txt), runs the Python arithmetic checks, compiles and runs both C++ programs in a temporary directory, and compares their combined output with [checks.txt](checks.txt). Use the supplied bytes, including line endings. The summary comparison can miss an edit if someone also updates the inventory and the printed output stays the same. For the Python portion alone, run `python3 -B verify.py`.
 
 - [verify.py](verify.py) checks finite inequalities and two methods of counting Gaussian pairings with integer and rational arithmetic.
 - [pairs.cpp](pairs.cpp) enumerates 24,684,611 ordered pairs of two-site labels for d = 2 through 8. It tests the counts by order.
@@ -43,6 +43,8 @@ These computations test parts of the argument. They do not verify the general th
 
 ## Scope and provenance
 
-FatManLean directed the project. ChatGPT generated the proposed argument, text and programs. This version has no external peer review or formal verification. No priority claim is made.
+The qubit and qutrit cases in this particle range were already known. Section 18 gives the sources and explains why composite dimensions require attention to the second moment.
+
+FatManLean directed the project. ChatGPT generated the proposed argument, text and programs. Claude provided an AI review of draft 1. Draft 2 adds references, clarifies the quadratic-center argument and checks tighter upper bounds in Sections 9 and 15. The proposed threshold is unchanged. No human peer review, formal verification or priority is claimed.
 
 The related [four-clifford-orbits](https://github.com/FatManLean/four-clifford-orbits) repository concerns prime local dimensions. This draft takes up the cyclic composite problem separately. The final page of the paper lists related literature.

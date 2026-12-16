@@ -10,7 +10,10 @@ Wick (2, 4, 6) s 3 ordered tuples 54 PASS
 Wick (2, 4, 6) s 4 ordered tuples 162 PASS
 Wick (2, 4, 6) s 5 ordered tuples 243 PASS
 Wick (2, 4, 6) s 6 ordered tuples 729 PASS
+Section 9 h=2 error majorant < 0.029084 PASS
+Section 9 h=3 error majorant < 0.005190 PASS
 Low-stage correction, matrix tail, Gram constants PASS
+Section 15 w=3 n=28 error majorant < 0.060796 PASS
 Pure lift, S < 33/1000000, W < 73/10000, E < 63/1000 PASS
 Total exclusion probability < 759/1000 PASS
 d 2, pairs 256, orbits 6, all order pairs PASS
