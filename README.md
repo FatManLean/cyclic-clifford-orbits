@@ -33,7 +33,7 @@ Use a clean copy with Python 3.9 or newer, assertions enabled and GNU g++ with C
 python3 -B verify.py --replay
 ```
 
-This checks the seven entries of [SHA256SUMS.txt](SHA256SUMS.txt), runs the Python arithmetic checks, compiles and runs both C++ programs in a temporary directory, and compares their combined output with [checks.txt](checks.txt). Use the supplied bytes, including line endings. The summary comparison can miss an edit if someone also updates the inventory and the printed output stays the same. For the Python portion alone, run `python3 -B verify.py`.
+This checks the nine entries of [SHA256SUMS.txt](SHA256SUMS.txt), runs the Python arithmetic checks, compiles and runs both C++ programs in a temporary directory, and compares their combined output with [checks.txt](checks.txt). Use the supplied bytes, including line endings. The summary comparison can miss an edit if someone also updates the inventory and the printed output stays the same. For the Python portion alone, run `python3 -B verify.py`.
 
 - [verify.py](verify.py) checks finite inequalities and two methods of counting Gaussian pairings with integer and rational arithmetic.
 - [pairs.cpp](pairs.cpp) enumerates 24,684,611 ordered pairs of two-site labels for d = 2 through 8. It tests the counts by order.
@@ -48,3 +48,7 @@ The qubit and qutrit cases in this particle range were already known. Section 18
 FatManLean directed the project. ChatGPT generated the proposed argument, text and programs. Claude provided an AI review of draft 1. Draft 2 adds references, clarifies the quadratic-center argument and checks tighter upper bounds in Sections 9 and 15. The proposed threshold is unchanged. No human peer review, formal verification or priority is claimed.
 
 The related [four-clifford-orbits](https://github.com/FatManLean/four-clifford-orbits) repository concerns prime local dimensions. This draft takes up the cyclic composite problem separately. For prime local dimension, a later draft, [Multi-Qudit-Clifford-Orbit-Designs](https://github.com/FatManLean/Multi-Qudit-Clifford-Orbit-Designs), proposes one orbit already from n = 2, with explicit states. It leaves composite local dimension with 2 ≤ n ≤ 27 open, so the threshold n ≥ 28 here remains the project's result for composite d. The final page of the paper lists related literature.
+
+## License
+
+Code: [MIT](LICENSE-MIT). Recorded output: CC BY 4.0. See [LICENSE](LICENSE) for scope. The manuscript is not covered by these licenses.
